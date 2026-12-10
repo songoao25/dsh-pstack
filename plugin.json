@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pstack-dsh",
+  "version": "0.1.0",
+  "description": "pstack ported to DeepSeek Harness: rigor-first agent skills with a DSH adapter.",
+  "author": {
+    "name": "Lauren Tan"
+  },
+  "homepage": "https://github.com/songoao25/dsh-pstack",
+  "repository": "https://github.com/songoao25/dsh-pstack",
+  "license": "MIT",
+  "keywords": [
+    "pstack",
+    "dsh",
+    "deepseek-harness",
+    "skills",
+    "poteto-mode",
+    "workflow"
+  ]
+}
