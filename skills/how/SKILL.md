@@ -12,9 +12,28 @@ If the scope is ambiguous, state your interpretation and explore. The user can r
 
 ## 1. Explain
 
-Spawn one read-only general-purpose subagent that explores and explains in one pass: `Task` with `subagent_type: generalPurpose` and `readonly: true` in Cursor, `Agent` in Claude Code (`subagent_type: general-purpose`), `task` in OpenCode (`subagent_type: general`), `spawn_agent` in Codex. If your harness has no subagent tool, as in Pi without an extension, do the exploring and writing yourself. Give it the user's question and this brief:
+Spawn one researcher subagent that explores and explains in one pass. Start it from `run_code`:
 
-> You are writing an architectural explanation for a senior engineer. Explore the codebase and write an explanation that a senior engineer unfamiliar with this area could read and walk away with a solid mental model. They should understand the architecture well enough to start working in it confidently. You have read-only access to the codebase.
+```ts
+const brief = [
+  "You are writing an architectural explanation for a senior engineer.",
+  "Explore the codebase and write an explanation that a senior engineer unfamiliar with this area could read and walk away with a solid mental model.",
+  "They should understand the architecture well enough to start working in it confidently.",
+  "Do not edit any file. You have read-only access to the codebase.",
+  "",
+  "Question: " + question,
+].join("\n")
+
+await tools.subagent({
+  description: "Explain " + area,
+  prompt: brief,
+  provider, model, reasoning_effort, // the researcher route
+})
+```
+
+Take `provider`, `model` and `reasoning_effort` from the `researcher` row of `~/.dsh/pstack-models.md` (written by `/setup-pstack`). If the file or that row is missing, call `tools.list_subagent_models({})` and pick a route this machine is authorized for; if you cannot, omit the three fields so the child inherits the session route. Never invent a provider or model.
+
+DSH subagents have no read-only mode. The brief forbids edits; check `git status --short` when it returns, and discard or report any edit it made.
 
 ## 2. Present
 

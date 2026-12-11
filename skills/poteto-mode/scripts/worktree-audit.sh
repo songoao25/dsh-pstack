@@ -69,15 +69,31 @@ elif raw=$(gh pr list --author "@me" --state all --limit 1000 \
 fi
 [ -s "$prs" ] || echo "[]" > "$prs"
 
-# Chat transcript dirs for a path, per harness: Cursor, Claude Code, Pi.
+# Chat transcript dirs for a path, per harness: DSH, Claude Code, Pi.
 # Codex and OpenCode don't group sessions by project, so they aren't searched.
 slash_slug() { printf '%s' "$1" | sed 's#^/##; s#/#-#g'; }
 claude_slug() { printf '%s' "$1" | sed 's#[^A-Za-z0-9]#-#g'; }
 transcript_dirs() {
-	for d in "$HOME/.cursor/projects/$(slash_slug "$1")/agent-transcripts" \
+	for d in "$HOME/.dsh/sessions/--$(slash_slug "$1")--" \
 		"$HOME/.claude/projects/$(claude_slug "$1")" \
 		"$HOME/.pi/agent/sessions/--$(slash_slug "$1")--"; do
 		[ -d "$d" ] && printf '%s\n' "$d"
+	done
+}
+
+# Plain transcripts are searched with rg. DSH sessions are zstd-compressed, so
+# decompress one file at a time and match there.
+grep_transcripts() {
+	local dir f
+	while IFS= read -r dir; do
+		case "$dir" in
+			*.dsh/sessions/*)
+				for f in "$dir"/session-*/session.v4.jsonl.zstd; do
+					[ -f "$f" ] || continue
+					zstd -dc -- "$f" 2>/dev/null | rg -q "$@" && printf '%s\n' "$f"
+				done ;;
+			*) rg -l "$@" "$dir" 2>/dev/null ;;
+		esac
 	done
 }
 now=$(date +%s)
@@ -122,7 +138,7 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
 	last="-"; last_ts=0
 	dirs=$( { transcript_dirs "$main_wt"; transcript_dirs "$wt"; } | sort -u)
 	if [ -n "$dirs" ]; then
-		f=$(printf '%s\n' "$dirs" | tr '\n' '\0' | xargs -0 rg -l -e "${wt}/" -e "${wt}\"" 2>/dev/null \
+		f=$(printf '%s\n' "$dirs" | grep_transcripts -e "${wt}/" -e "${wt}\"" \
 			| xargs stat "${stat_fmt[@]}" 2>/dev/null | sort -rn | head -1)
 		if [ -n "$f" ]; then last_ts=$(echo "$f" | awk '{print $1}')
 			last=$(fmt_day "$last_ts" 2>/dev/null); fi

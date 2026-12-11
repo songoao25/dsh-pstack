@@ -30,7 +30,7 @@ When a skill says "run X" or "read Y", it means: write the small program, run it
 | `WebFetch` / `WebSearch` | `web_fetch` / `web_search`. |
 | `/loop` | `schedule_create` (a persistent scheduled task), or keep iterating in the same turn. |
 | `bugbot` | No equivalent. Use `interrogate` + `tdd` + the project's own CI. |
-| Run another pstack skill (`/name`) | The user types `/name`. The model can load it with the `skill` tool only when the skill is model-visible. |
+| Run another pstack skill (`/name`) | The user types `/name`. The model can load it with the `skill` tool only when the skill is model-visible; otherwise it reads that skill's `SKILL.md` from the skill folder and follows it. |
 | Browser automation | `cua-driver` MCP (`get_browser_state`, `browser_click`, ...) or the `ego-browser` skill when installed. Never start Playwright yourself. |
 
 ## Skills
@@ -72,7 +72,9 @@ If a model is not authorized on this machine, say so and fall back to the sessio
 
 | Cursor | DSH |
 | --- | --- |
-| `.cursor/skills/`, `~/.cursor/skills/` | `~/.dsh/skills/` (global). |
+| `.cursor/skills/`, `~/.cursor/skills/` | `.dsh/skills/` (project) and `~/.dsh/skills/` (global). |
+| `~/.cursor/projects/<slug>/agent-transcripts/` | `~/.dsh/sessions/<slug>/session-<uuid>/session.v4.jsonl.zstd`, read with `zstd -dc`. |
+| `~/.cursor/rules/pstack-models.mdc` | `~/.dsh/pstack-models.md` (read by skills; DSH does not load it automatically). |
 | `~/.cursor/rules/` | `~/.dsh/AGENTS.md` (user-global instructions) and per-project `AGENTS.md`. |
 | `~/.cursor/plugins/` | No plugin directory. Install skills only. |
 
@@ -82,3 +84,5 @@ If a model is not authorized on this machine, say so and fall back to the sessio
 - **No built-in marketplace.** This repo + `install.sh` is the distribution path.
 - **Skill body size counts.** Every model-visible skill description is carried in context; keep the flag on unless a skill really needs to fire on its own.
 - **Verification tools are host-specific.** Where a skill assumes Chrome DevTools Protocol or Cursor's browser, use `cua-driver` or `ego-browser` and say which one you used.
+- **No cloud subagents.** Every subagent runs on this machine. Isolate one with `create_worktree` instead of a cloud environment.
+- **`make-bot-ui` needs an external webhook.** DSH has no routines or secret-request cards, so the skill builds the page and the local relay only, and the user supplies the webhook endpoint.

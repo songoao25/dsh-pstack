@@ -4,7 +4,7 @@
 
 pstack 本体就是一堆 `skills/<名字>/SKILL.md`。这个仓库保留技能原文，去掉 Cursor 专属的管线，补上 DSH 的适配层。
 
-**状态：v0。** 60 个技能已经导入，安装和调用链路可用；还有一部分写死 Cursor 工具的技能需要逐行改（清单见 [docs/harness/dsh.md](docs/harness/dsh.md)）。
+**状态：v1。** 60 个技能已经导入，凡是写死 Cursor 工具、子代理字段、模型名或路径的技能都已逐行改成 DSH 写法；仅剩的宿主专有名词都记在 [docs/harness/dsh.md](docs/harness/dsh.md) 的映射表里。
 
 ## 安装
 

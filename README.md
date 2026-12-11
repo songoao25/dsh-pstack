@@ -4,7 +4,7 @@ A port of [pstack](https://github.com/cursor/plugins/tree/main/pstack) — Laure
 
 pstack is a folder of plain Agent Skills (`skills/<name>/SKILL.md`). This port keeps the skills, drops the Cursor-only plumbing, and adds a DSH adapter so the workflows run in DSH's tool model.
 
-**Status: v0.** All upstream skills are imported. The adapter is written and tested for installation and invocation; a subset of skills that hard-code Cursor tools still need line-level rewrites (tracked in [docs/harness/dsh.md](docs/harness/dsh.md)).
+**Status: v1.** All 60 upstream skills are imported, and every skill that named Cursor tools, subagent fields, model slugs or paths has been rewritten for DSH. [docs/harness/dsh.md](docs/harness/dsh.md) maps the host-specific names that remain.
 
 ## Install
 
@@ -44,7 +44,7 @@ Read [docs/harness/dsh.md](docs/harness/dsh.md) once per session — it maps eve
 ## Layout
 
 ```
-skills/       60 skills (upstream text + DSH notes)
+skills/       60 skills, rewritten for DSH wherever a Cursor name appeared
 agents/       role text for subagents (no DSH agent files)
 docs/         guide + harness adapters
 install.sh    DSH installer
