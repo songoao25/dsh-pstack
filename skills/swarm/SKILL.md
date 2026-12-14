@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 ## Start
 
-Open a todolist with one entry per phase before launching anything.
+Open `tools.todo_write` with one entry per phase before launching anything.
 
 1. Frame
 2. Fan out
@@ -32,7 +32,7 @@ await Promise.all(workers.map(w => tools.subagent({ description: w.name, prompt:
 
 Each call returns an agent name immediately; the workers run independently and each completion notice arrives on its own. Do not wait inside the program.
 
-Workers run locally in your checkout; DSH has no cloud environment. When a worker will edit files or commit, its brief tells it to call `create_worktree` first and do all work in that checkout, then report the branch name. A read-only worker gets the repository path. Give every worker that writes its own output path. A worker that must start from a non-default pushed branch runs `git fetch` and checks that branch out in its own worktree.
+Workers run locally in your checkout; DSH has no cloud environment. When a worker will edit files or commit, its brief tells it to call `enter_worktree` first (omit `name` for a fresh worktree, or give it a unique name), do all work in that checkout, report the branch or path, and use `exit_worktree` to return if needed. A read-only worker gets the repository path. Give every worker that writes its own output path. A worker that must start from a non-default pushed branch runs `git fetch` and checks that branch out in its own worktree.
 
 Every brief stands alone. Include the goal, scope, exact slice or race arm, how to verify, and what to report. Reports use `PASS`, `ISSUES`, or `BLOCKED` with evidence. A worker that can prove a defect reports `ISSUES` and lists every issue it can prove, not only the first.
 

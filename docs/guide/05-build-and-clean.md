@@ -1,5 +1,7 @@
 # Build the change and clean the diff
 
+> **DSH note:** This page comes from upstream pstack and may mention Cursor/Claude-only setup or commands. On DSH, install with `./install.sh`, read [docs/harness/dsh.md](../harness/dsh.md), and use `/setup-pstack` and `/poteto-mode` as described in [Set up pstack on DSH](./01-setup.md). Cursor-only commands such as `/add-plugin`, Custom Modes, `/deslop`, `.cursor/` paths and cloud agents do not apply; `/loop` maps to `schedule_create` (only when the user asks for a scheduled task) or a timed `run_code` loop, and DSH has its own Plan Mode.
+
 The build playbooks share one discipline. Say what you observed, and let the playbook demand the evidence. This page shows what to put in the prompt for each common build task, then the cleanup habit that keeps diffs reviewable.
 
 ## Prompt each build playbook with what you know

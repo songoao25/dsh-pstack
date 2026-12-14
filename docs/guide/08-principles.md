@@ -1,5 +1,7 @@
 # Steer with principle names
 
+> **DSH note:** This page comes from upstream pstack and may mention Cursor/Claude-only setup or commands. On DSH, install with `./install.sh`, read [docs/harness/dsh.md](../harness/dsh.md), and use `/setup-pstack` and `/poteto-mode` as described in [Set up pstack on DSH](./01-setup.md). Cursor-only commands such as `/add-plugin`, Custom Modes, `/deslop`, `.cursor/` paths and cloud agents do not apply; `/loop` maps to `schedule_create` (only when the user asks for a scheduled task) or a timed `run_code` loop, and DSH has its own Plan Mode.
+
 pstack ships 24 principles as individual skills. `/poteto-mode` reads their index at the start of every multi-step task, applies the ones the task triggers, and names each applied principle in its reply along with the decision it changed.
 
 You don't invoke principles. You use their names to steer. Each name points at a complete rule the agent has already read, so one phrase redirects the work more precisely than a paragraph of instructions.

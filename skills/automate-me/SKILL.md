@@ -16,7 +16,7 @@ DSH has no built-in skill-authoring tool. Authoring means writing a `SKILL.md` w
 
 ### 0. Check for an existing skill
 
-Look recursively for `*-mode/SKILL.md` matching the user's handle in the DSH skill folders: project `<projectRoot>/.dsh/skills/` and user `~/.dsh/skills/`. Mode skills can live in a personal category directory (`<skills>/<handle>/`), not only at the top level. If one exists, confirm intent with `tools.ask_user_question` unless they already said "update my skill" or similar:
+Look in the top level of the DSH skill folders for `*-mode/SKILL.md` matching the user's handle: project `<projectRoot>/.dsh/skills/` and user `$DSH_HOME/skills/` (default `~/.dsh/skills/`). DSH discovery is one level deep, so nested category directories do not load; if an existing mode skill is nested, say it will not be discovered and offer to move it to the top level. If one exists, confirm intent with `tools.ask_user_question` unless they already said "update my skill" or similar:
 
 - Update the existing skill (default for repeat runs)
 - Start fresh (rare, ask why before doing it)
@@ -31,10 +31,10 @@ Update mode changes the rest of the flow:
 Locate the active workspace's sessions before fanning out:
 
 ```
-~/.dsh/sessions/<workspace-slug>/session-<uuid>/session.v4.jsonl.zstd
+$DSH_HOME/sessions/<project-key>/<session-id>/session.v4.jsonl.zstd
 ```
 
-`<workspace-slug>` is the workspace path with the leading slash dropped, every remaining `/` turned into `-`, wrapped in `--` (`/Users/you/proj` → `--Users-you-proj--`). Read a session with `zstd -dc <file>`. Use only that workspace's directory. Don't glob across every project's directory: that crosses workspace boundaries and reads private chats from unrelated projects.
+`<project-key>` is DSH's escaped workspace name (see `docs/harness/dsh.md`; `/Users/you/proj` → `--Users-you-proj--`). `$DSH_HOME` defaults to `~/.dsh`. `<session-id>` is the session UUID; older directories may start with `session-`. Read a session with `zstd -dc <file>`. Use only that workspace's directory. Don't glob across every project's directory: that crosses workspace boundaries and reads private chats from unrelated projects.
 
 Survey recent agent conversations within that scope for recurring patterns. Run multiple parallel `subagent` researcher workers across slices of history (e.g. last 2-4 weeks, split into 3 slices so each has enough material). Take the route from the `researcher` row of `~/.dsh/pstack-models.md`; if it is missing, `tools.list_subagent_models({})` or omit the route fields. Each slice-mining brief names the exact session directory, gives the `zstd -dc` command, forbids file edits, and asks for a short structured list of patterns with evidence pointers (session UUID plus a short quote). Default signals worth hunting:
 
@@ -74,12 +74,12 @@ The **poteto-mode** skill shows the shape. Read it for granularity. Don't copy i
 
 Write the `SKILL.md` directly. Placement:
 
-- Path: preserve an existing mode skill's category. For a new mode, use `<skills>/<handle>/<handle>-mode/SKILL.md` when the repo has an established personal category for that handle. Otherwise default to `<skills>/<handle>-mode/SKILL.md` in the project, or the user-level skill folder if the user prefers a personal skill. `<skills>` is the folder from step 0.
+- Path: `<skills>/<handle>-mode/SKILL.md` at the top level of the project or user skill folder. Do not put it in a category subdirectory: DSH only discovers one level deep. `<skills>` is the folder from step 0.
 - Handle: the user's first name or chosen identifier.
 - Frontmatter `description`: trigger on their name + `/<handle>-mode` + "work in their style", not on generic keywords like "write code" or "review PR".
 - Frontmatter formatting: `name` and `description` are required. Keep `description` as one YAML scalar. Quote it or use `description: >-` with indented continuation lines when punctuation or wrapping requires it. `name` must be kebab-case and match the folder.
 - Frontmatter `disable-model-invocation: true` by default. Opt out only if the user explicitly wants their mode to apply on every turn.
-- Install check: a user-level skill is only visible through `~/.dsh/skills`; a project skill through `<projectRoot>/.dsh/skills`. If the pack's `install.sh` manages `~/.dsh/skills`, a hand-written mode skill there is not owned by the installer — leave it as a real directory and say so.
+- Install check: a user-level skill is visible through `$DSH_HOME/skills` (default `~/.dsh/skills`) or `~/.agents/skills`; a project skill through `<projectRoot>/.dsh/skills` or `.agents/skills`. If the pack's `install.sh` manages `~/.dsh/skills`, a hand-written mode skill there is not owned by the installer — leave it as a real directory and say so.
 
 ### 5. Iterate on prose
 
@@ -89,7 +89,7 @@ Show the draft to the user and take feedback. Expect multiple iterations. Cut ru
 
 ### 6. Land it
 
-Work in a worktree off main: `tools.create_worktree`, then work in the returned checkout. Commit and open a PR with `gh` from `run_code`. Don't push to main directly.
+Work in a worktree off main: `tools.enter_worktree`, then work in the returned checkout. Commit and open a PR with `gh` from `run_code`. Don't push to main directly.
 
 ## Guardrails
 

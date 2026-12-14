@@ -15,10 +15,10 @@ Your context lives in two records. Your own chat history holds what you did and 
 DSH transcripts live at:
 
 ```
-~/.dsh/sessions/<workspace-slug>/session-<uuid>/session.v4.jsonl.zstd
+$DSH_HOME/sessions/<project-key>/<session-id>/session.v4.jsonl.zstd
 ```
 
-`<workspace-slug>` is the workspace path with the leading slash dropped, every remaining `/` turned into `-`, wrapped in `--` (`/Users/you/proj` → `--Users-you-proj--`). Each session is one zstd-compressed JSONL file: read it with `zstd -dc <file>`. Never read another workspace's directory.
+`<project-key>` is DSH's escaped workspace name (see `docs/harness/dsh.md`; `/Users/you/proj` → `--Users-you-proj--`). `$DSH_HOME` defaults to `~/.dsh`. `<session-id>` is the session UUID; older directories may start with `session-`. Each session is one zstd-compressed JSONL file: read it with `zstd -dc <file>`. Never read another workspace's directory.
 
 1. Classify, then route. One specific prior chat to resume is the `session-pickup` playbook, not this. Turning habits into a durable skill is `automate-me`. A human-readable summary of your work is a different task. Recall loads working context across recent chats before you act. If the user already gave you a full state capsule (paths, branch, the change), use it and skip the mining.
 2. Lock the scope before searching. Pin the window ("recent" is a real range, default the last 7 days), the topic if named, and the workspace (default the active one. Never read another project's transcripts without being asked). State the scope back. Never quietly turn "all" into "recent N".

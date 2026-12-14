@@ -1,5 +1,7 @@
 # Design before you write code
 
+> **DSH note:** This page comes from upstream pstack and may mention Cursor/Claude-only setup or commands. On DSH, install with `./install.sh`, read [docs/harness/dsh.md](../harness/dsh.md), and use `/setup-pstack` and `/poteto-mode` as described in [Set up pstack on DSH](./01-setup.md). Cursor-only commands such as `/add-plugin`, Custom Modes, `/deslop`, `.cursor/` paths and cloud agents do not apply; `/loop` maps to `schedule_create` (only when the user asks for a scheduled task) or a timed `run_code` loop, and DSH has its own Plan Mode.
+
 One attempt at a hard design locks in the first shape the model thought of. `/architect` settles types and boundaries before implementation. `/arena` runs several attempts at the same brief and merges the best parts. `/interrogate` has other models try to break the result. When the job is coverage rather than design synthesis, `/swarm` fans out slices or races and aggregates their results.
 
 The two most common design mistakes are taking the agent's first design and polishing a plan that no code has tested. This page fixes both. You plan through code. Prototypes answer the open questions, a README or tutorial sets the target, and the written plan comes last.

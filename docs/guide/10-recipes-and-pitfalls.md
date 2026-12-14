@@ -1,5 +1,7 @@
 # Recipes and pitfalls
 
+> **DSH note:** This page comes from upstream pstack and may mention Cursor/Claude-only setup or commands. On DSH, install with `./install.sh`, read [docs/harness/dsh.md](../harness/dsh.md), and use `/setup-pstack` and `/poteto-mode` as described in [Set up pstack on DSH](./01-setup.md). Cursor-only commands such as `/add-plugin`, Custom Modes, `/deslop`, `.cursor/` paths and cloud agents do not apply; `/loop` maps to `schedule_create` (only when the user asks for a scheduled task) or a timed `run_code` loop, and DSH has its own Plan Mode.
+
 Prompts worth copying, then the mistakes everyone makes once. Swap in your own paths and finish conditions. The recipes are deliberately informal. That's how they get typed in practice, and the skills read intent fine.
 
 ![She tastes a finished dish while robots cook from a recipe box, with pinned cards reading /how, /tdd, and /loop above the counter.](./images/recipes.jpg)

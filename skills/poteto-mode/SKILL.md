@@ -20,7 +20,7 @@ The remaining triggers live only here:
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
 - Before commit → reread the diff and strip the slop yourself; DSH has no `/deslop`. Before review → **no-comments**.
-- Shipping UI / IDE / CLI → prove it on the real surface with the `cua-driver` browser tools, the **ego-browser** skill when installed, or a tmux/PTY harness. DSH ships no `control-ui` or `control-cli`.
+- Shipping UI / IDE / CLI → prove it on the real surface with the driver available in the session (DSH Computer use, a configured browser MCP or installed browser skill, or a tmux/PTY harness). DSH ships no `control-ui` or `control-cli`.
 - A number you measured → **benchmark-checklist**.
 - PR status → the **Babysit** playbook, not a built-in babysit. Landing a green stack → the **Shipping** playbook.
 - Bot review comments → judge each on its merits.
@@ -93,7 +93,7 @@ Then the goal and the task, and the absolute path of the leaf skill involved. Ro
 
 **Defaults for every subagent call.** `tools.subagent` is async: it returns an agent name and the result arrives later as a completion notice. There is no `run_in_background` flag and no read-only mode, so say "do not edit files" in the brief and check `git status --short` after. Pass file pointers, never inlined context. Give every role an explicit route. `/setup-pstack` writes `~/.dsh/pstack-models.md`, whose role rows (`owner`, `worker`, `reviewer`, `researcher`, `arena runner`, `arena judge`, `interrogate reviewer`) override the role choices in the routed skills. A row of `inherit-parent` means omit `provider`, `model` and `reasoning_effort`. If the file or a role row is missing, call `tools.list_subagent_models({})` once at task start and pick the most capable authorized route for that role; say which one you used.
 
-**Match the route to the job.** Keep the role's provider and model, and set `reasoning_effort` to the level the job needs: raise it one step for the hardest or subtlest work, lower it one step for judgment and two or more for routine work, and never go above `xhigh`. Verification always runs on the `worker` route. If a route is rejected, never pass it again: read `list_subagent_models` again and pick a valid one, or omit the route and let the child inherit, and say so.
+**Match the route to the job.** Keep the role's provider and model, and pick a `reasoning_effort` the route actually accepts (discover the list with `list_subagent_models`): one step up for the hardest or subtlest work, one step down for judgment and two or more for routine work, never above the highest accepted effort. Verification always runs on the `worker` route. If a route is rejected, never pass it again: read `list_subagent_models` again and pick a valid one, or omit the route and let the child inherit, and say so.
 
 You own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on another provider's model.
 
@@ -103,13 +103,13 @@ You own every subagent's work. Review the diff and write your own summary. A sec
 
 DSH specifics that the rest of pstack assumes:
 
-- **Subagents.** `tools.subagent({ description, prompt, provider?, model?, reasoning_effort? })` starts a fresh one; `tools.subagent_fork` starts one that inherits this conversation. There is no cloud environment: an agent that needs isolation calls `tools.create_worktree` first. The Cursor fields `subagent_type`, `readonly`, `file_attachments`, `resume` and `environment` do not exist.
+- **Subagents.** `tools.subagent({ description, prompt, provider?, model?, reasoning_effort? })` starts a fresh one; `tools.subagent_fork` starts one that inherits this conversation. There is no cloud environment: an agent that needs isolation calls `tools.enter_worktree` first (and `tools.exit_worktree` to return). The Cursor fields `subagent_type`, `readonly`, `file_attachments`, `resume` and `environment` do not exist.
 - **Questions.** `tools.ask_user_question` takes questions with options; `multi_select: true` allows more than one answer. Never let a subagent call it; the operator does not answer a delegate.
 - **Todos.** `tools.todo_write` replaces the whole list on each call.
-- **Skill folders.** Project: `<projectRoot>/.dsh/skills/<name>/SKILL.md`. User: `~/.dsh/skills/<name>/SKILL.md` (this pack's `install.sh` links them there). Names are kebab-case; the user invokes one as `/name`.
+- **Skill folders.** Project: `<projectRoot>/.dsh/skills/<name>/SKILL.md`; DSH also scans `<projectRoot>/.agents/skills/`. User: `~/.dsh/skills/<name>/SKILL.md` (this pack's `install.sh` links them there). Discovery is one level deep; nested category folders do not load. Names are kebab-case; the user invokes one as `/name`.
 - **Model settings.** `~/.dsh/pstack-models.md`, written by `/setup-pstack`. DSH does not load it automatically: read it at task start. Discover real routes with `tools.list_subagent_models({})`.
-- **Transcripts.** `~/.dsh/sessions/<workspace-slug>/session-<uuid>/session.v4.jsonl.zstd`, where `<workspace-slug>` is the workspace path with the leading slash dropped, every remaining `/` turned into `-`, wrapped in `--`. Read with `zstd -dc`. Never read another workspace's directory.
-- **Skills pstack assumes but DSH does not ship.** No `create-skill`: author a `SKILL.md` by hand with required `name` and `description` frontmatter. No `/deslop`: reread the diff before commit and cut AI slop yourself. No `control-cli`/`control-ui`: drive the app with the `cua-driver` browser tools, the **ego-browser** skill when installed, or a tmux/PTY harness. No `/loop`: use `tools.schedule_create` for a persistent cadence, or a timed `run_code` loop inside the turn.
+- **Transcripts.** `$DSH_HOME/sessions/<project-key>/<session-id>/session.v4.jsonl.zstd` (default `~/.dsh`), where `<project-key>` is DSH's escaped workspace name (see `docs/harness/dsh.md`; `/Users/you/proj` → `--Users-you-proj--`); `<session-id>` is the session UUID (older directories may start with `session-`). Read with `zstd -dc`. Never read another workspace's directory.
+- **Skills pstack assumes but DSH does not ship.** No `create-skill`: author a `SKILL.md` by hand with required `name` and `description` frontmatter. No `/deslop`: reread the diff before commit and cut AI slop yourself. No `control-cli`/`control-ui`: drive the app with the driver available in the session (DSH Computer use, a configured browser MCP or installed browser skill, or a tmux/PTY harness). No `/loop`: use `tools.schedule_create` only when the operator asks for a scheduled task, or a timed `run_code` loop inside the turn.
 - **Loading another skill.** A model-invocable skill loads with `tools.skill({ name })`. A user-only skill cannot; read its `SKILL.md` from the skill folder and follow it.
 
 ## Writing the reply
@@ -118,6 +118,6 @@ Write short declarative sentences with no long dash and no colon as a connector.
 
 ## Playbooks
 
-Match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Copy its steps into the todolist tool first. Large, cross-cutting, or unattended work, or a task no playbook fits, routes to the **figure-it-out** skill.
+Match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Copy its steps into `tools.todo_write` first. Large, cross-cutting, or unattended work, or a task no playbook fits, routes to the **figure-it-out** skill.
 
 Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Visual parity, Authoring a skill, Eval, Babysit, Shipping, Autonomous run, Autopilot-full, Autopilot-stack, Session pickup, Pause safely, Multi-phase plan, Worktree cleanup, Opening a PR.

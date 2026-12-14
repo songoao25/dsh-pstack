@@ -11,13 +11,13 @@ disable-model-invocation: true
 
 Build a page the user clicks. A server on this computer POSTs JSON to a webhook endpoint the user already has. The remote agent wakes with that JSON. Keep the sender key on the server. Do not put the sender key in the browser, in chat, or in this skill.
 
-DSH has no routines, no bot runtime and no secret-request card. The webhook side is external: before you build, get from the user the webhook URL and the name of the JSON fields it expects. If the user has no endpoint yet, stop and say that this skill needs one; do not invent a URL or point the page at a DSH feature that does not exist.
+DSH automation/bot features depend on which plugins and profiles are enabled; this port assumes the default desktop setup has no Cursor-style routines, bot runtime or secret-request card. The webhook side is external: before you build, get from the user the webhook URL and the name of the JSON fields it expects. If the user has no endpoint yet, stop and say that this skill needs one; do not invent a URL or point the page at a DSH feature that does not exist.
 
 ## Get the endpoint without leaking the key
 
 1. Ask the user for the webhook URL. A URL is not a secret; it may be pasted in chat.
-2. Do **not** accept the sender key in chat. Ask the user to save it themselves to a local file, for example `~/.config/<app>/webhook-key`, with restrictive permissions (`chmod 600`). The value never passes through the conversation.
-3. Read the key server-side from that path in `run_code`, and never print, log or echo it.
+2. Do **not** accept the sender key in chat. Ask the user to save it themselves to a local file, for example `~/.config/<app>/webhook-key`, with restrictive permissions (`chmod 600`). Keep the value out of conversation messages, logs and tool output.
+3. Have the local server read the key from that path at runtime. Do not write the key into chat, source files, the browser or the skill. Unlike Cursor's secret card, DSH cannot guarantee the model never sees a local file: treat the key as sensitive, never print or echo it, and prefer a server process that reads the file itself.
 
 If the service also needs a second header value, ask for the header name and store that value in the same file, one `KEY=value` line each.
 

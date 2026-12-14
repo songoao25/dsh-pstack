@@ -1,5 +1,7 @@
 # Route work through `/poteto-mode`
 
+> **DSH note:** This page comes from upstream pstack and may mention Cursor/Claude-only setup or commands. On DSH, install with `./install.sh`, read [docs/harness/dsh.md](../harness/dsh.md), and use `/setup-pstack` and `/poteto-mode` as described in [Set up pstack on DSH](./01-setup.md). Cursor-only commands such as `/add-plugin`, Custom Modes, `/deslop`, `.cursor/` paths and cloud agents do not apply; `/loop` maps to `schedule_create` (only when the user asks for a scheduled task) or a timed `run_code` loop, and DSH has its own Plan Mode.
+
 `/poteto-mode` is the front door. You give it a goal, it matches one of twenty-two playbooks, copies that playbook's steps into the todo list, and calls the other skills as the steps need them. In this page you learn what a good prompt looks like, and how little of one you actually need.
 
 ![A dispatcher pulls a switch lever to route robots on rail handcars toward lit gates, under a /poteto-mode departure board listing BUG FIX, FEATURE, and INVESTIGATION.](./images/router.jpg)
@@ -98,7 +100,7 @@ continue
 keep going until done
 ```
 
-Short works because the playbook holds the structure, and a Custom Mode keeps `/poteto-mode` in context on every turn. [Set up pstack](./01-setup.md#run-your-first-task) shows how to start one. Your words carry the intent, and the skill carries the rigor.
+Short works because the playbook holds the structure and the task has a checkable finish condition. DSH has no Cursor-style persistent Custom Mode, so start each new task with `/poteto-mode`; [Set up pstack on DSH](./01-setup.md#run-your-first-task) shows how. Your words carry the intent, and the skill carries the rigor.
 
 ## Switch tasks with "new task"
 

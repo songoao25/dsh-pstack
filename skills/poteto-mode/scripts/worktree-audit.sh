@@ -28,7 +28,7 @@ cd "$repo" || exit 1
 git rev-parse --git-dir >/dev/null 2>&1 || { echo "error: not a git repo: $repo" >&2; exit 1; }
 
 # Main worktree is the first entry; everything else is a candidate.
-main_wt=$(git worktree list --porcelain | awk '/^worktree /{print $2; exit}')
+main_wt=$(git worktree list --porcelain | sed -n 's/^worktree //p' | head -1)
 
 if [ -z "$base" ]; then
 	for cand in "$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null)" origin/main origin/master; do
@@ -73,22 +73,38 @@ fi
 # Codex and OpenCode don't group sessions by project, so they aren't searched.
 slash_slug() { printf '%s' "$1" | sed 's#^/##; s#/#-#g'; }
 claude_slug() { printf '%s' "$1" | sed 's#[^A-Za-z0-9]#-#g'; }
+dsh_sessions="${DSH_HOME:-$HOME/.dsh}/sessions"
+# Match DSH's projectKey(): '/', '\\' and ':' collapse to '-', leading '-' runs
+# are dropped, other characters outside [A-Za-z0-9._-] (including '~') become
+# ~XXXX, the slug is capped at 251 code units, and an empty slug becomes root.
+# DSH ships Node; without it we skip DSH transcripts rather than guess a path.
+dsh_project_key() {
+	if ! command -v node >/dev/null 2>&1; then
+		echo "warn: node not found; skipping DSH transcript lookup" >&2
+		return 1
+	fi
+	node -e 'const s=process.argv[1];let readable="",sep=false;for(let i=0;i<s.length;i++){const code=s.charCodeAt(i),ch=String.fromCharCode(code);if(ch==="/"||ch==="\\"||ch===":"){if(!sep)readable+="-";sep=true;}else if(ch!=="~"&&/^[A-Za-z0-9._-]$/.test(ch)){readable+=ch;sep=false;}else{readable+="~"+code.toString(16).toUpperCase().padStart(4,"0");sep=false;}}const slug=readable.replace(/^-+/,"")||"root";process.stdout.write("--"+slug.slice(0,251)+"--");' "$1"
+}
 transcript_dirs() {
-	for d in "$HOME/.dsh/sessions/--$(slash_slug "$1")--" \
-		"$HOME/.claude/projects/$(claude_slug "$1")" \
+	local key
+	if key=$(dsh_project_key "$1"); then
+		printf '%s\n' "$dsh_sessions/$key" | while IFS= read -r d; do [ -d "$d" ] && printf '%s\n' "$d"; done
+	fi
+	for d in "$HOME/.claude/projects/$(claude_slug "$1")" \
 		"$HOME/.pi/agent/sessions/--$(slash_slug "$1")--"; do
 		[ -d "$d" ] && printf '%s\n' "$d"
 	done
 }
 
 # Plain transcripts are searched with rg. DSH sessions are zstd-compressed, so
-# decompress one file at a time and match there.
+# decompress one file at a time and match there. DSH session directories are
+# UUIDs (older ones may start with session-), so match every direct child.
 grep_transcripts() {
 	local dir f
 	while IFS= read -r dir; do
 		case "$dir" in
-			*.dsh/sessions/*)
-				for f in "$dir"/session-*/session.v4.jsonl.zstd; do
+			"$dsh_sessions"/*)
+				for f in "$dir"/*/session.v4.jsonl.zstd; do
 					[ -f "$f" ] || continue
 					zstd -dc -- "$f" 2>/dev/null | rg -q "$@" && printf '%s\n' "$f"
 				done ;;
@@ -101,7 +117,7 @@ now=$(date +%s)
 echo "# base: $base"
 printf "SIZE\tAGE\tMERGED\tDIRTY\tREMOTE\tPR\tLAST_CHAT\tBUCKET\tWORKTREE\n"
 
-git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt; do
+git worktree list --porcelain | sed -n 's/^worktree //p' | while IFS= read -r wt; do
 	[ "$wt" = "$main_wt" ] && continue
 
 	size=$(du -sh "$wt" 2>/dev/null | awk '{print $1}')
