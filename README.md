@@ -37,11 +37,23 @@ It is **not magic** and not for every message. One-line edits, quick questions a
 
 ## Quick start
 
+One command (npm):
+
+```sh
+npx @songoao25/dsh-pstack
+```
+
+That copies the 60 skills into `$DSH_HOME/skills` (default `~/.dsh/skills`). Use `--link` to symlink instead, `--list` to inspect, `--uninstall` to remove only pstack-managed copies.
+
+Or from a clone:
+
 ```sh
 git clone https://github.com/songoao25/dsh-pstack.git
 cd dsh-pstack
 ./install.sh            # symlink skills into $DSH_HOME/skills (default ~/.dsh/skills)
 ```
+
+Download without git: the [v1.0.0 release](https://github.com/songoao25/dsh-pstack/releases/tag/v1.0.0) has `pstack-dsh-1.0.0.zip` — unzip, then run `./install.sh`.
 
 Open a new DSH session, then:
 

@@ -1,0 +1,48 @@
+{
+  "name": "@songoao25/dsh-pstack",
+  "version": "1.0.0",
+  "description": "pstack for DeepSeek Harness (DSH): 60 rigor-first agent skills (24 principles, 33 workflows, 3 entry points) + 22 playbooks. Reproduce, plan, build, verify, review, ship with evidence.",
+  "license": "MIT",
+  "author": {
+    "name": "Lauren Tan (upstream pstack); DSH port by songoao25"
+  },
+  "homepage": "https://github.com/songoao25/dsh-pstack",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/songoao25/dsh-pstack.git"
+  },
+  "bugs": {
+    "url": "https://github.com/songoao25/dsh-pstack/issues"
+  },
+  "keywords": [
+    "pstack",
+    "dsh",
+    "deepseek-harness",
+    "agent-skills",
+    "poteto-mode",
+    "verification",
+    "code-review",
+    "multi-agent",
+    "workflow"
+  ],
+  "bin": {
+    "pstack-dsh": "bin/pstack-dsh.js"
+  },
+  "files": [
+    "bin",
+    "skills",
+    "agents",
+    "docs/skills-map.md",
+    "docs/skills-map.zh-CN.md",
+    "docs/harness/dsh.md",
+    "plugin.json",
+    "NOTICE.md",
+    "UPSTREAM.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}

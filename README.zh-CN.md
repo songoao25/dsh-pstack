@@ -37,11 +37,23 @@
 
 ## 三步开始用
 
+一条命令（npm）：
+
+```sh
+npx @songoao25/dsh-pstack
+```
+
+会把 60 个技能复制进 `$DSH_HOME/skills`（默认 `~/.dsh/skills`）。加 `--link` 改为软链，`--list` 查看状态，`--uninstall` 只删 pstack 自己管理的内容。
+
+或者从 clone 开始：
+
 ```sh
 git clone https://github.com/songoao25/dsh-pstack.git
 cd dsh-pstack
 ./install.sh            # 软链到 $DSH_HOME/skills（默认 ~/.dsh/skills）
 ```
+
+不想用 git：去 [v1.0.0 发布页](https://github.com/songoao25/dsh-pstack/releases/tag/v1.0.0) 下载 `pstack-dsh-1.0.0.zip`，解压后运行 `./install.sh`。
 
 新开一个 DSH 会话，然后：
 
