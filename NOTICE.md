@@ -16,7 +16,6 @@ DSH-specific or local changes in this repository:
 - `scripts/check-upstream.sh`, `UPSTREAM.md` — upstream baseline and update check.
 - `README.md`, `README.zh-CN.md`, `NOTICE.md`, `plugin.json` — port metadata.
 - Selected skill files, playbooks, references and `worktree-audit.sh`, plus `agents/poteto-agent.md` — rewritten for DSH tool calls, transcripts, model discovery, worktree tools and browser-driver assumptions; `setup-pstack` adapted to `list_subagent_models`; `make-bot-ui` adapted to external webhooks; `ketchup` and other skills de-Cursored.
-- `.gitignore` — local ignore rules.
 
 Omitted upstream items: `.cursor-plugin/` and `automations/benny/` (Cursor-only), plus `assets/`, `mirror-assets/`, `MIRROR.md`, `SYNC-LOG.md` (branding, mirror tooling and mirror sync log).
 
