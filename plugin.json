@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pstack-dsh",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "pstack for DeepSeek Harness: 60 rigor-first agent skills (24 principles, 33 workflows, 22 playbooks) that make AI reproduce, plan, build, verify, review and ship with evidence.",
   "author": {
     "name": "Lauren Tan"
