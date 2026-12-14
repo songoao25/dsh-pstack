@@ -11,7 +11,7 @@ The mirror carries harness-neutral edits, community fixes (including the `no-com
 
 DSH-specific or local changes in this repository:
 
-- `docs/harness/dsh.md`, `docs/guide/` DSH notes, `docs/guide/01-setup.md` (DSH setup rewrite), and `docs/harness/claude-code.md` / `antigravity.md` role-file corrections.
+- `docs/harness/dsh.md`, `docs/guide/` DSH notes, `docs/guide/01-setup.md` (DSH setup rewrite), `docs/skills-map.md` / `docs/skills-map.zh-CN.md`, and `docs/harness/claude-code.md` / `antigravity.md` role-file corrections.
 - `install.sh` — DSH installer (`$DSH_HOME/skills` or `~/.dsh/skills`), safe link/copy management and uninstall.
 - `scripts/check-upstream.sh`, `UPSTREAM.md` — upstream baseline and update check.
 - `README.md`, `README.zh-CN.md`, `NOTICE.md`, `plugin.json` — port metadata.
