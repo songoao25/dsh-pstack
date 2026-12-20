@@ -1,5 +1,7 @@
 # pstack for DeepSeek Harness
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 中文 | [English](README.md)
 
 **让 DSH 里的 AI 像一位靠谱的资深工程师那样干活：先复现，再规划，动手实现，在真实环境里验证，经过独立审查，最后带着证据交付。**
@@ -118,3 +120,7 @@ UPSTREAM.md   上游基线与更新说明
 ## 署名
 
 MIT。上游 pstack 作者 Lauren Tan（poteto）；独立镜像由 backnotprop 与贡献者维护。完整来源与改动见 [NOTICE.md](NOTICE.md)。
+
+## 许可证
+
+本项目及作者个人全部开源项目均采用 [MITNC-1.0（MIT + No Claude）](LICENSE) 许可证。

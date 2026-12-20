@@ -1,5 +1,7 @@
 # pstack for DeepSeek Harness
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 English | [中文](README.zh-CN.md)
 
 **Make your DSH agent work like a rigorous senior engineer: reproduce first, plan, build, verify on the real thing, get reviewed, and ship with evidence.**
@@ -118,3 +120,7 @@ UPSTREAM.md   upstream baseline and tracking notes
 ## Attribution
 
 MIT. Upstream pstack by Lauren Tan (poteto); standalone mirror by backnotprop and contributors. See [NOTICE.md](NOTICE.md) for exact lineage and changes.
+
+## License
+
+This project, like all of the author's open-source projects, is licensed under [MITNC-1.0 (MIT + No Claude)](LICENSE).
