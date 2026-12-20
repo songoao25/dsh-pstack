@@ -2,7 +2,7 @@
   "name": "@songoao25/dsh-pstack",
   "version": "1.0.2",
   "description": "pstack for DeepSeek Harness (DSH): 60 rigor-first agent skills (24 principles, 33 workflows, 3 entry points) + 22 playbooks. Reproduce, plan, build, verify, review, ship with evidence.",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "author": {
     "name": "Lauren Tan (upstream pstack); DSH port by songoao25"
   },
