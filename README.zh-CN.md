@@ -8,8 +8,6 @@
 
 [English](README.md) | **简体中文**
 
-中文 | [English](README.md)
-
 **让 DSH 里的 AI 像一位靠谱的资深工程师那样干活：先复现，再规划，动手实现，在真实环境里验证，经过独立审查，最后带着证据交付。**
 
 这是 [pstack](https://github.com/cursor/plugins/tree/main/pstack) —— Lauren Tan（poteto，土豆姐）的 Agent 技能栈 —— 的 **DeepSeek Harness（DSH）移植版**。它不是一堆零散提示词，而是一套互相配合的工作流系统：
@@ -17,7 +15,7 @@
 - **60 个技能**：24 条一页一条的原则（principles）+ 33 个专项工作流 + 3 个入口/总控技能。
 - **22 个 playbook**（都在 `/poteto-mode` 里）：修 bug、做功能、重构、调查、性能、评测、发布、自动驾驶等。
 - **DSH 原生适配**：工具调用、子代理、worktree、模型路由、聊天记录、安装/卸载、上游跟踪，已在 **DSH 0.3.0-rc.2** 上验证。
-- **MIT 许可**，保留上游署名，历史干净可审计。
+- **MITNC-1.0 许可**（MIT + No Claude），保留上游署名，历史干净可审计。
 
 ## 它到底有没有用？
 
@@ -125,7 +123,7 @@ UPSTREAM.md   上游基线与更新说明
 
 ## 署名
 
-MIT。上游 pstack 作者 Lauren Tan（poteto）；独立镜像由 backnotprop 与贡献者维护。完整来源与改动见 [NOTICE.md](NOTICE.md)。
+上游 pstack 作者 Lauren Tan（poteto）原以 MIT 许可发布；独立镜像由 backnotprop 与贡献者维护。本 DSH 移植版以 MITNC-1.0 分发（见下方许可证）。完整来源与改动见 [NOTICE.md](NOTICE.md)。
 
 ## 许可证
 
