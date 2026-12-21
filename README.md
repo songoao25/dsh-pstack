@@ -8,8 +8,6 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-English | [中文](README.zh-CN.md)
-
 **Make your DSH agent work like a rigorous senior engineer: reproduce first, plan, build, verify on the real thing, get reviewed, and ship with evidence.**
 
 This is a DSH port of [pstack](https://github.com/cursor/plugins/tree/main/pstack) — Lauren Tan's (poteto) agent skill stack. It is not a pile of isolated prompts: it is one coherent workflow system.
@@ -17,7 +15,7 @@ This is a DSH port of [pstack](https://github.com/cursor/plugins/tree/main/pstac
 - **60 skills**: 24 one-rule principles, 33 focused workflows, and 3 entry/control skills.
 - **22 playbooks** inside `/poteto-mode`: bug fix, feature, refactor, investigation, perf, eval, shipping, autopilot, and more.
 - **DSH-native**: tool calls, subagents, worktrees, model routing, transcripts, installer and upstream tracking adapted and tested on **DSH 0.3.0-rc.2**.
-- **MIT licensed**, with upstream attribution and a clean, reviewable history.
+- **MITNC-1.0 licensed** (MIT + No Claude), with upstream attribution and a clean, reviewable history.
 
 ## Does it actually help?
 
@@ -125,7 +123,7 @@ UPSTREAM.md   upstream baseline and tracking notes
 
 ## Attribution
 
-MIT. Upstream pstack by Lauren Tan (poteto); standalone mirror by backnotprop and contributors. See [NOTICE.md](NOTICE.md) for exact lineage and changes.
+Upstream pstack by Lauren Tan (poteto) is MIT-licensed; standalone mirror by backnotprop and contributors. This DSH port is distributed under MITNC-1.0 (see License below). See [NOTICE.md](NOTICE.md) for exact lineage and changes.
 
 ## License
 
