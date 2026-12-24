@@ -38,6 +38,7 @@
     "docs/harness/dsh.md",
     "plugin.json",
     "NOTICE.md",
+    "LICENSE-MIT",
     "UPSTREAM.md"
   ],
   "publishConfig": {

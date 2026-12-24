@@ -19,4 +19,9 @@ DSH-specific or local changes in this repository:
 
 Omitted upstream items: `.cursor-plugin/` and `automations/benny/` (Cursor-only), plus `assets/`, `mirror-assets/`, `MIRROR.md`, `SYNC-LOG.md` (branding, mirror tooling and mirror sync log).
 
-Everything not listed above keeps its upstream/mirror text and license. If you redistribute, keep this file and the MIT license.
+Licenses:
+
+- Upstream and mirror portions of pstack remain under the MIT License. The original MIT text and copyright notice are in [LICENSE-MIT](LICENSE-MIT).
+- DSH-specific or local changes listed above are licensed under MITNC-1.0; see [LICENSE](LICENSE).
+
+Everything not listed above keeps its upstream/mirror text and license. If you redistribute, keep this file, [LICENSE-MIT](LICENSE-MIT), and [LICENSE](LICENSE).

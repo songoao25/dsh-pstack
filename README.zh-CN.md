@@ -15,7 +15,7 @@
 - **60 个技能**：24 条一页一条的原则（principles）+ 33 个专项工作流 + 3 个入口/总控技能。
 - **22 个 playbook**（都在 `/poteto-mode` 里）：修 bug、做功能、重构、调查、性能、评测、发布、自动驾驶等。
 - **DSH 原生适配**：工具调用、子代理、worktree、模型路由、聊天记录、安装/卸载、上游跟踪，已在 **DSH 0.3.0-rc.2** 上验证。
-- **MITNC-1.0 许可**（MIT + No Claude），保留上游署名，历史干净可审计。
+- **分两部分授权**：上游 pstack 仍为 MIT；本 DSH 移植改动采用 MITNC-1.0（MIT + No Claude），保留上游署名，历史干净可审计。
 
 ## 它到底有没有用？
 
@@ -123,8 +123,8 @@ UPSTREAM.md   上游基线与更新说明
 
 ## 署名
 
-上游 pstack 作者 Lauren Tan（poteto）原以 MIT 许可发布；独立镜像由 backnotprop 与贡献者维护。本 DSH 移植版以 MITNC-1.0 分发（见下方许可证）。完整来源与改动见 [NOTICE.md](NOTICE.md)。
+上游 pstack 作者 Lauren Tan（poteto）的原作仍按原始 MIT 许可（[LICENSE-MIT](LICENSE-MIT)）；独立镜像由 backnotprop 与贡献者维护。本仓库的 DSH 移植改动采用 MITNC-1.0（见下方许可证）。完整来源与改动见 [NOTICE.md](NOTICE.md)。
 
 ## 许可证
 
-本项目及作者个人全部开源项目均采用 [MITNC-1.0（MIT + No Claude）](LICENSE) 许可证。
+采用 [MITNC-1.0](LICENSE)（MIT + No Claude）许可：除 Anthropic, PBC 及其关联方外，任何人均可按 MIT 式条款使用。上游部分仍按其原始 MIT 许可；见 [LICENSE-MIT](LICENSE-MIT) 与 [NOTICE.md](NOTICE.md)。

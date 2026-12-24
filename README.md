@@ -15,7 +15,7 @@ This is a DSH port of [pstack](https://github.com/cursor/plugins/tree/main/pstac
 - **60 skills**: 24 one-rule principles, 33 focused workflows, and 3 entry/control skills.
 - **22 playbooks** inside `/poteto-mode`: bug fix, feature, refactor, investigation, perf, eval, shipping, autopilot, and more.
 - **DSH-native**: tool calls, subagents, worktrees, model routing, transcripts, installer and upstream tracking adapted and tested on **DSH 0.3.0-rc.2**.
-- **MITNC-1.0 licensed** (MIT + No Claude), with upstream attribution and a clean, reviewable history.
+- **Dual-licensed**: upstream pstack remains MIT; this DSH port's changes are MITNC-1.0 (MIT + No Claude), with upstream attribution and a clean, reviewable history.
 
 ## Does it actually help?
 
@@ -123,8 +123,8 @@ UPSTREAM.md   upstream baseline and tracking notes
 
 ## Attribution
 
-Upstream pstack by Lauren Tan (poteto) is MIT-licensed; standalone mirror by backnotprop and contributors. This DSH port is distributed under MITNC-1.0 (see License below). See [NOTICE.md](NOTICE.md) for exact lineage and changes.
+Upstream pstack by Lauren Tan (poteto) remains under the original MIT license ([LICENSE-MIT](LICENSE-MIT)); standalone mirror by backnotprop and contributors. This repository's DSH port changes are licensed under MITNC-1.0 (see License below). See [NOTICE.md](NOTICE.md) for exact lineage and changes.
 
 ## License
 
-This project, like all of the author's open-source projects, is licensed under [MITNC-1.0 (MIT + No Claude)](LICENSE).
+Licensed under [MITNC-1.0](LICENSE) (MIT + No Claude): MIT-style terms for everyone except Anthropic, PBC and its affiliates. Upstream portions remain under their original MIT license; see [LICENSE-MIT](LICENSE-MIT) and [NOTICE.md](NOTICE.md).
