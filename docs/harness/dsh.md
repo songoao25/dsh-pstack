@@ -2,7 +2,7 @@
 
 pstack was written for Cursor. Read this file once per session, then map each Cursor name in a skill with the tables below. `<pstack>` means the folder that holds `skills/` and `docs/`.
 
-Tested against **DSH 0.3.0-rc.2**. If a Cursor field has no row here, drop it and say so. Never pass a field or value the DSH tool schema rejects.
+Behavior baseline: **DSH 0.3.0-rc.2**; local skill listing was smoke-rechecked on **DSH 0.3.0-rc.5** (2026-12-26), not every workflow below. If a Cursor field has no row here, drop it and say so. Never pass a field or value the DSH tool schema rejects.
 
 ## How DSH executes tools
 
@@ -33,7 +33,7 @@ When a skill says "run X" or "read Y", write the small program, run it, and read
 | `/loop` | No Cursor `/loop`. Use `schedule_create` only when the operator explicitly asks for a scheduled/recurring task; otherwise keep iterating with a timed `run_code` loop inside the turn. |
 | `bugbot` | No equivalent. Use `interrogate` + `tdd` + the project's own CI. |
 | Run another pstack skill (`/name`) | The user types `/name`. The model can load a model-invocable skill with the `skill` tool; for a user-only skill, read its `SKILL.md` from the skill folder and follow it. |
-| Browser / desktop automation | Use the driver available in this session: DSH **Computer use** (built-in plugin; `cua_run_code` or its PTC `cua` API), or a browser MCP / browser skill already configured in the profile. If none is configured, use the project's own harness or ask the user; do not add a new browser dependency without approval. |
+| Browser / desktop automation | Use the driver available in this session: DSH **Computer use** (built-in plugin; the `cua` tool / PTC API; older DSH versions named it `cua_run_code`), or a browser MCP / browser skill already configured in the profile. If none is configured, use the project's own harness or ask the user; do not add a new browser dependency without approval. |
 
 ## Skills
 

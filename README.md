@@ -14,7 +14,7 @@ This is a DSH port of [pstack](https://github.com/cursor/plugins/tree/main/pstac
 
 - **60 skills**: 24 one-rule principles, 33 focused workflows, and 3 entry/control skills.
 - **22 playbooks** inside `/poteto-mode`: bug fix, feature, refactor, investigation, perf, eval, shipping, autopilot, and more.
-- **DSH-native**: tool calls, subagents, worktrees, model routing, transcripts, installer and upstream tracking adapted and tested on **DSH 0.3.0-rc.2**.
+- **DSH-native**: tool calls, subagents, worktrees, model routing, transcripts, installer and upstream tracking adapted and tested on **DSH 0.3.0-rc.2**; skill listing was smoke-rechecked on **DSH 0.3.0-rc.5** (2026-12-26).
 - **Dual-licensed**: upstream pstack remains MIT; this DSH port's changes are MITNC-1.0 (MIT + No Claude), with upstream attribution and a clean, reviewable history.
 
 ## Does it actually help?
