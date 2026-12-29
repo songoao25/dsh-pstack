@@ -125,6 +125,18 @@ UPSTREAM.md   上游基线与更新说明
 
 上游 pstack 作者 Lauren Tan（poteto）的原作仍按原始 MIT 许可（[LICENSE-MIT](LICENSE-MIT)）；独立镜像由 backnotprop 与贡献者维护。本仓库的 DSH 移植改动采用 MITNC-1.0（见下方许可证）。完整来源与改动见 [NOTICE.md](NOTICE.md)。
 
+## 社区贡献与致谢
+
+<!-- COMMUNITY-CREDITS:START -->
+
+感谢每一位通过代码、报告、测试、建议和有价值的问题帮助项目的人。未直接合并的 PR 也可以获得如实致谢；这不是 Git 提交作者统计。
+
+目前尚无核实的外部贡献记录。欢迎通过 Issue 或 PR 分享你的发现。
+
+[贡献依据与记录](CONTRIBUTORS.md) · [贡献指南](CONTRIBUTING.md)
+
+<!-- COMMUNITY-CREDITS:END -->
+
 ## 许可证
 
 采用 [MITNC-1.0](LICENSE)（MIT + No Claude）许可：除 Anthropic, PBC 及其关联方外，任何人均可按 MIT 式条款使用。上游部分仍按其原始 MIT 许可；见 [LICENSE-MIT](LICENSE-MIT) 与 [NOTICE.md](NOTICE.md)。
