@@ -125,6 +125,18 @@ UPSTREAM.md   upstream baseline and tracking notes
 
 Upstream pstack by Lauren Tan (poteto) remains under the original MIT license ([LICENSE-MIT](LICENSE-MIT)); standalone mirror by backnotprop and contributors. This repository's DSH port changes are licensed under MITNC-1.0 (see License below). See [NOTICE.md](NOTICE.md) for exact lineage and changes.
 
+## Community contributions
+
+<!-- COMMUNITY-CREDITS:START -->
+
+Thank you to everyone who has helped through code, reports, testing, ideas and thoughtful questions. Useful work can be recognized even when the original PR was not merged; these are not Git commit-author statistics.
+
+No external contribution credits have been verified for this record yet. Useful issues and pull requests are welcome.
+
+[Contribution records & evidence](CONTRIBUTORS.md) · [Contributing guide](CONTRIBUTING.md)
+
+<!-- COMMUNITY-CREDITS:END -->
+
 ## License
 
 Licensed under [MITNC-1.0](LICENSE) (MIT + No Claude): MIT-style terms for everyone except Anthropic, PBC and its affiliates. Upstream portions remain under their original MIT license; see [LICENSE-MIT](LICENSE-MIT) and [NOTICE.md](NOTICE.md).
