@@ -14,7 +14,7 @@ This is a DSH port of [pstack](https://github.com/cursor/plugins/tree/main/pstac
 
 - **60 skills**: 24 one-rule principles, 33 focused workflows, and 3 entry/control skills.
 - **22 playbooks** inside `/poteto-mode`: bug fix, feature, refactor, investigation, perf, eval, shipping, autopilot, and more.
-- **DSH-native**: tool calls, subagents, worktrees, model routing, transcripts, installer and upstream tracking adapted and tested on **DSH 0.3.0-rc.2**; skill listing was smoke-rechecked on **DSH 0.3.0-rc.5** (2026-12-26).
+- **DSH-native**: tool calls, subagents, worktrees, model routing, transcripts, installer and upstream tracking adapted and tested on **DSH 0.3.0-rc.2**; refreshed for **DSH 0.4.0-rc.2** (2026-12-30), where all 60 skills load through DSH's skill provider and the tool mappings were rechecked. Full workflows were not all re-run.
 - **Dual-licensed**: upstream pstack remains MIT; this DSH port's changes are MITNC-1.0 (MIT + No Claude), with upstream attribution and a clean, reviewable history.
 
 ## Does it actually help?
@@ -33,7 +33,7 @@ It is **not magic** and not for every message. One-line edits, quick questions a
 | "Everything is over-commented, over-engineered, or sounds like AI." | `no-comments`, `no-prose`, `unslop`, laziness / subtract-first / test-behavior principles, technical-writing standards. |
 | "Too many skills, I don't know which to use." | `/poteto-mode` picks a playbook and loads the right skills and principles; `/poteto-help` routes you when unsure. |
 | "Cursor skills don't work on DSH." | A real DSH port: `run_code`, `subagent`/`subagent_fork`, `enter_worktree`, model discovery, DSH transcripts, `/` menu behavior, installer and uninstaller. |
-| "Old skills and old configs drag down newer models." | A focused, clean stack: 60 curated skills, no legacy grab-bag, upstream tracking, and a repeatable DSH 0.3.0-rc.2 baseline. |
+| "Old skills and old configs drag down newer models." | A focused, clean stack: 60 curated skills, no legacy grab-bag, upstream tracking, and a documented DSH compatibility baseline. |
 
 ## Who it is for — and who it is not
 

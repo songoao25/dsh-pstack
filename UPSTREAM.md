@@ -12,6 +12,7 @@ pstack is maintained upstream at `cursor/plugins/pstack` and mirrored at `backno
 - Upstream commit recorded by the mirror sync log: `aa9d1df` (2026-12-03)
 - Imported into this port: 2026-12-10 (mirror main at `c1a4e9f`; only `SYNC-LOG.md` changed after that)
 - DSH port refreshed against DSH 0.3.0-rc.2: 2026-12-14
+- DSH compatibility rechecked against DSH 0.4.0-rc.2: 2026-12-30 (all 60 skills loaded through DSH's skill provider; tool mappings refreshed; full workflows not re-run)
 
 ## Check for updates
 
